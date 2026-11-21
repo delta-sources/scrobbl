@@ -43,6 +43,7 @@ export interface CurrentlyPlayingResponse {
     albumArtist: string;
     artists: string[];
     durationMs: number;
+    albumImageUrl?: string | null;
   } | null;
 }
 
@@ -52,11 +53,12 @@ export interface ScrobbleResponse {
   source: string;
   track: {
     id: string;
-    spotifyTrackId: string;
+    spotifyTrackId: string | null;
     name: string;
     albumName: string;
     albumArtist: string;
     artists: string[];
     durationMs: number;
+    albumImageUrl: string | null;
   };
 }

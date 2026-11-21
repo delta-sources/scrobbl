@@ -33,10 +33,14 @@ export function createErrorHandler(logger: Logger) {
     const maybeStatusCode = (error as FastifyError).statusCode;
     const statusCode = typeof maybeStatusCode === "number" ? maybeStatusCode : 500;
     if (statusCode >= 500) {
+      const cause = "cause" in error ? error.cause : undefined;
       logger.error("unhandled request error", {
         method: request.method,
         url: request.url,
         name: error.name,
+        message: error.message,
+        stack: error.stack,
+        ...(cause instanceof Error ? { cause: { name: cause.name, message: cause.message, stack: cause.stack } } : {}),
       });
     }
     void reply.status(statusCode).send({

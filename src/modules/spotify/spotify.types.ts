@@ -19,6 +19,7 @@ export interface SpotifyCurrentlyPlayingTrack {
   albumArtist: string;
   artists: string[];
   durationMs: number;
+  albumImageUrl?: string | null;
 }
 
 export interface SpotifyCurrentlyPlaying {

@@ -1,15 +1,20 @@
+export interface ScrobbleTrackInput {
+  spotifyTrackId?: string | null;
+  provider?: string;
+  providerTrackId?: string;
+  name: string;
+  albumName: string;
+  albumArtist: string;
+  artists: string[];
+  durationMs: number;
+  albumImageUrl?: string | null;
+}
+
 export interface ScrobbleCandidate {
   userId: string;
-  track: {
-    spotifyTrackId: string;
-    name: string;
-    albumName: string;
-    albumArtist: string;
-    artists: string[];
-    durationMs: number;
-  };
+  track: ScrobbleTrackInput;
   playedAt: Date;
-  source: "spotify";
+  source: string;
 }
 
 export interface ScrobbleListItem {
@@ -18,12 +23,13 @@ export interface ScrobbleListItem {
   source: string;
   track: {
     id: string;
-    spotifyTrackId: string;
+    spotifyTrackId: string | null;
     name: string;
     albumName: string;
     albumArtist: string;
     artists: string[];
     durationMs: number;
+    albumImageUrl: string | null;
   };
 }
 

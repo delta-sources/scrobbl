@@ -24,7 +24,7 @@ function escapeHtml(value: string): string {
 }
 
 export function registerSpotifyRoutes(app: FastifyInstance, deps: AppDependencies): void {
-  const authenticate = createAuthPreHandler(deps.userService);
+  const authenticate = createAuthPreHandler(deps.apiKeyService);
 
   app.get("/spotify/connect", async (request, reply) => {
     const query = connectSchema.parse(request.query);
@@ -47,9 +47,10 @@ export function registerSpotifyRoutes(app: FastifyInstance, deps: AppDependencie
 
     try {
       const user = await deps.userService.createUser({ username });
+      const apiKey = await deps.apiKeyService.createApiKey(user.id, "Default API key");
       const authorizationUrl = await deps.spotifyService.createAuthorizationUrl(user.id);
       const safeUsername = escapeHtml(user.username);
-      const safeApiKey = escapeHtml(user.apiKey);
+      const safeApiKey = escapeHtml(apiKey.apiKey);
       const safeAuthUrl = escapeHtml(authorizationUrl);
 
       reply.type("text/html; charset=utf-8").send(`<!doctype html>

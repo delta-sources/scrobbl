@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default, dark;
+}
+
+:root {
+  --background: #f7f8fa;
+  --sidebar: #ffffff;
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --foreground: #1f2937;
+  --muted: #6b7280;
+  --accent: #2a7a5d;
+  --accent-foreground: #ffffff;
+  --danger: #ef4444;
+}
+
+[data-theme="dark"] {
+  --background: #09090b;
+  --sidebar: #0e0e11;
+  --card: #141418;
+  --border: #25252b;
+  --foreground: #fafafa;
+  --muted: #92929b;
+  --accent: #93c4b1;
+  --accent-foreground: #09090b;
+  --danger: #ef4444;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-sidebar: var(--sidebar);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+input, textarea, select, button {
+  font: inherit;
+}
+
+.workspace-themed {
+  --background: #f7f8fa;
+  --sidebar: #ffffff;
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --foreground: #1f2937;
+  --muted: #6b7280;
+  --accent: #2a7a5d;
+  --accent-foreground: #ffffff;
+  --danger: #ef4444;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+[data-theme="dark"] .workspace-themed {
+  --background: #111418;
+  --sidebar: #181c21;
+  --card: #181c21;
+  --border: #2a3038;
+  --foreground: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #93c4b1;
+  --accent-foreground: #111418;
+  --danger: #f87171;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+[data-theme="dark"] .workspace-themed .bg-white { background-color: #181c21 !important; }
+[data-theme="dark"] .workspace-themed .bg-\[\#F7F8FA\],
+[data-theme="dark"] .workspace-themed .bg-\[\#F1F3F5\],
+[data-theme="dark"] .workspace-themed .bg-\[\#F2F4F7\] { background-color: #111418 !important; }
+[data-theme="dark"] .workspace-themed .text-gray-900,
+[data-theme="dark"] .workspace-themed .text-gray-800,
+[data-theme="dark"] .workspace-themed .text-gray-700 { color: #e5e7eb !important; }
+[data-theme="dark"] .workspace-themed .text-gray-600,
+[data-theme="dark"] .workspace-themed .text-gray-500,
+[data-theme="dark"] .workspace-themed .text-gray-400 { color: #9ca3af !important; }
+[data-theme="dark"] .workspace-themed .border-gray-100,
+[data-theme="dark"] .workspace-themed .border-gray-200 { border-color: #2a3038 !important; }
+[data-theme="dark"] .workspace-themed .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.35) !important; }
+[data-theme="dark"] .workspace-themed input,
+[data-theme="dark"] .workspace-themed textarea,
+[data-theme="dark"] .workspace-themed select { color: #e5e7eb; }
+[data-theme="dark"] .workspace-themed .bg-\[\#111318\] { background-color: #0b0d10 !important; }

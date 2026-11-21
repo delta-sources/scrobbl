@@ -135,6 +135,7 @@ export class SpotifyClient {
           albumArtist: item.album.artists[0]?.name ?? item.artists[0]?.name ?? "Unknown Artist",
           artists: item.artists.map((artist) => artist.name),
           durationMs: item.duration_ms,
+          albumImageUrl: item.album.images?.[0]?.url ?? null,
         }
       : null;
 

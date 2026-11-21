@@ -13,6 +13,7 @@ export interface CurrentPlayback {
     albumArtist: string;
     artists: string[];
     durationMs: number;
+    albumImageUrl?: string | null;
   } | null;
 }
 
@@ -46,6 +47,7 @@ export class ListeningService {
         albumArtist: track.albumArtist,
         artists: track.artists,
         durationMs: track.durationMs,
+        albumImageUrl: track.albumImageUrl ?? null,
         startedAt: this.estimateStartedAt(fetchedAt, progressMs),
         listenedMs: 0,
         lastProgressMs: progressMs,
@@ -75,6 +77,7 @@ export class ListeningService {
           albumArtist: track.albumArtist,
           artists: track.artists,
           durationMs: track.durationMs,
+          albumImageUrl: track.albumImageUrl ?? null,
           startedAt: this.estimateStartedAt(fetchedAt, progressMs),
           listenedMs: 0,
           lastProgressMs: progressMs,
@@ -95,11 +98,14 @@ export class ListeningService {
           userId,
           track: {
             spotifyTrackId: previous.spotifyTrackId,
+            provider: "spotify",
+            providerTrackId: previous.spotifyTrackId,
             name: previous.name,
             albumName: previous.albumName,
             albumArtist: previous.albumArtist,
             artists: previous.artists,
             durationMs: previous.durationMs,
+            albumImageUrl: previous.albumImageUrl ?? null,
           },
           playedAt: previous.startedAt,
           source: "spotify",
@@ -127,11 +133,14 @@ export class ListeningService {
         userId,
         track: {
           spotifyTrackId: state.spotifyTrackId,
+          provider: "spotify",
+          providerTrackId: state.spotifyTrackId,
           name: state.name,
           albumName: state.albumName,
           albumArtist: state.albumArtist,
           artists: state.artists,
           durationMs: state.durationMs,
+          albumImageUrl: state.albumImageUrl ?? null,
         },
         playedAt: state.startedAt,
         source: "spotify",

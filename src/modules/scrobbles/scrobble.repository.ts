@@ -40,6 +40,7 @@ export class ScrobbleRepository {
         albumArtist: tracks.albumArtist,
         artists: tracks.artists,
         durationMs: tracks.durationMs,
+        albumImageUrl: tracks.albumImageUrl,
       })
       .from(scrobbles)
       .innerJoin(tracks, eq(scrobbles.trackId, tracks.id))
@@ -59,6 +60,7 @@ export class ScrobbleRepository {
         albumArtist: row.albumArtist,
         artists: row.artists,
         durationMs: row.durationMs,
+        albumImageUrl: row.albumImageUrl,
       },
     }));
   }

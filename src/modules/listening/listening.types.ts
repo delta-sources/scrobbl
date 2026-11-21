@@ -20,6 +20,7 @@ export interface TrackPlayState {
   albumArtist: string;
   artists: string[];
   durationMs: number;
+  albumImageUrl?: string | null;
   startedAt: Date;
   listenedMs: number;
   lastProgressMs: number | null;

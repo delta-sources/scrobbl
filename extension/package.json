@@ -1,0 +1,15 @@
+{
+  "name": "scrobbl-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.4",
+    "esbuild": "^0.25.9",
+    "typescript": "^5.9.2"
+  }
+}

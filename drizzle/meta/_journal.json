@@ -8,6 +8,48 @@
       "when": 1795253947098,
       "tag": "0000_loose_gorgon",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795256995502,
+      "tag": "0001_dashboard_auth",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795259391616,
+      "tag": "0002_dashboard_avatar",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795260932202,
+      "tag": "0003_lastfm_api",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795265165375,
+      "tag": "0004_public_profile",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795265165376,
+      "tag": "0005_track_album_image",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795265165377,
+      "tag": "0006_generic_tracks",
+      "breakpoints": true
     }
   ]
 }

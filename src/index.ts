@@ -1,6 +1,8 @@
 import { buildApp } from "./client/app.js";
 import { loadConfig } from "./client/config.js";
 import { createDatabaseConnection } from "./database/client.js";
+import { ApiKeyRepository } from "./modules/api-keys/api-key.repository.js";
+import { ApiKeyService } from "./modules/api-keys/api-key.service.js";
 import { ListeningPoller } from "./modules/listening/listening.poller.js";
 import { ListeningService } from "./modules/listening/listening.service.js";
 import { ScrobbleRepository } from "./modules/scrobbles/scrobble.repository.js";
@@ -19,11 +21,13 @@ async function main(): Promise<void> {
   const database = createDatabaseConnection(config.databaseUrl);
 
   const userRepository = new UserRepository(database.db);
+  const apiKeyRepository = new ApiKeyRepository(database.db);
   const spotifyRepository = new SpotifyRepository(database.db);
   const trackRepository = new TrackRepository(database.db);
   const scrobbleRepository = new ScrobbleRepository(database.db);
 
   const userService = new UserService(userRepository);
+  const apiKeyService = new ApiKeyService(apiKeyRepository, userRepository);
   const spotifyService = new SpotifyService(config, spotifyRepository, logger);
   const trackService = new TrackService(trackRepository);
   const scrobbleService = new ScrobbleService(scrobbleRepository, trackService, {
@@ -41,6 +45,7 @@ async function main(): Promise<void> {
     config,
     logger,
     userService,
+    apiKeyService,
     spotifyService,
     scrobbleService,
   });

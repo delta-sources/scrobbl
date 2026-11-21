@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scrobbl Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Scrobbl Settings</h1>
+      <p class="sub">Connect the extension to your Scrobbl account using your personal API key.</p>
+
+      <label class="field">
+        <span>Scrobbl API base URL</span>
+        <input id="apiBaseUrl" type="url" placeholder="http://localhost:3005" />
+      </label>
+
+      <label class="field">
+        <span>Scrobbl API key</span>
+        <input id="apiKey" type="password" placeholder="scb_..." />
+      </label>
+
+      <div class="actions">
+        <button id="save" class="btn primary">Save</button>
+        <button id="test" class="btn secondary">Test connection</button>
+        <button id="clear" class="btn danger">Disconnect</button>
+      </div>
+
+      <div id="msg" class="msg"></div>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
