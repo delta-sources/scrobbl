@@ -24,7 +24,9 @@ export function nowPlayingEmbed({ username, track, isNowPlaying }) {
     .setColor(BRAND_COLOR)
     .setAuthor({ name: username, url: `${config.webUrl}/u/${encodeURIComponent(username)}` })
     .setTitle(isNowPlaying ? "Now playing" : "Last played")
-    .setDescription(`**${track.title}**\n${track.artist}${track.album ? `\n*${track.album}*` : ""}`)
+    .setDescription(
+      `**${track.title}**\n${track.artist}${track.album ? `\n*${track.album}*` : ""}`,
+    )
     .setFooter({ text: "Scrobbl" })
     .setTimestamp();
 
@@ -45,7 +47,7 @@ export function topTracksEmbed({ username, periodLabel, tracks }) {
             const name = t.name || t.title;
             const artist = t.artist?.name || t.artist || "Unknown";
             const plays = t.playcount || t.plays || "?";
-            return `**${i + 1}.** ${name} — ${artist} · \`${plays}\`;
+            return `**${i + 1}.** ${name} — ${artist} · \`${plays}\``;
           })
           .join("\n");
 
