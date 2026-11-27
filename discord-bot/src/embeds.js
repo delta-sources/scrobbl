@@ -6,12 +6,16 @@ import {
 } from "discord.js";
 import { BRAND_COLOR, config } from "./config.js";
 
+export function profileUrl(username) {
+  return `${config.webUrl}/u/${encodeURIComponent(username)}`;
+}
+
 export function profileButtons(username) {
   return new ActionRowBuilder().addComponents(
     new ButtonBuilder()
       .setLabel("View Profile")
       .setStyle(ButtonStyle.Link)
-      .setURL(`${config.webUrl}/u/${encodeURIComponent(username)}`),
+      .setURL(profileUrl(username)),
     new ButtonBuilder()
       .setLabel("Try Scrobbl")
       .setStyle(ButtonStyle.Link)
@@ -19,77 +23,108 @@ export function profileButtons(username) {
   );
 }
 
-export function nowPlayingEmbed({ username, track, isNowPlaying }) {
+export function nowPlayingEmbed(username, track, { isNowPlaying, avatarUrl } = {}) {
   const embed = new EmbedBuilder()
     .setColor(BRAND_COLOR)
-    .setAuthor({ name: username, url: `${config.webUrl}/u/${encodeURIComponent(username)}` })
-    .setTitle(isNowPlaying ? "Now playing" : "Last played")
+    .setAuthor({
+      name: isNowPlaying ? `Now playing for ${username}` : `Last played for ${username}`,
+      iconURL: avatarUrl || undefined,
+      url: profileUrl(username),
+    })
+    .setTitle(track.title)
+    .setURL(profileUrl(username))
     .setDescription(
-      `**${track.title}**\n${track.artist}${track.album ? `\n*${track.album}*` : ""}`,
+      `**${track.artist}**${track.album ? ` · ${track.album}` : ""}`,
     )
-    .setFooter({ text: "Scrobbl" })
-    .setTimestamp();
+    .setFooter({
+      text: isNowPlaying
+        ? "● Scrobbling now · Scrobbl"
+        : track.playedAt
+          ? `${track.playedAt} · Scrobbl`
+          : "Scrobbl",
+    });
 
   if (track.image) embed.setThumbnail(track.image);
-  if (!isNowPlaying && track.playedAt) {
-    embed.addFields({ name: "When", value: track.playedAt, inline: true });
-  }
-
   return embed;
 }
 
-export function topTracksEmbed({ username, periodLabel, tracks }) {
-  const lines =
-    tracks.length === 0
-      ? "_No plays in this period._"
-      : tracks
-          .map((t, i) => {
-            const name = t.name || t.title;
-            const artist = t.artist?.name || t.artist || "Unknown";
-            const plays = t.playcount || t.plays || "?";
-            return `**${i + 1}.** ${name} — ${artist} · \`${plays}\``;
-          })
-          .join("\n");
+export function topTracksEmbed(username, tracks, periodLabel, avatarUrl) {
+  const lines = tracks.map((t, i) => {
+    const rank = t["@attr"]?.rank ?? String(i + 1);
+    const artist = t.artist?.name || "Unknown";
+    return `**${rank}.** ${t.name} — ${artist} *(${t.playcount} plays)*`;
+  });
 
-  return new EmbedBuilder()
-    .setColor(BRAND_COLOR)
-    .setAuthor({ name: username, url: `${config.webUrl}/u/${encodeURIComponent(username)}` })
-    .setTitle(`Top tracks · ${periodLabel}`)
-    .setDescription(lines)
-    .setFooter({ text: "Scrobbl" })
-    .setTimestamp();
-}
-
-export function profileEmbed({ username, playcount, avatar, track }) {
   const embed = new EmbedBuilder()
     .setColor(BRAND_COLOR)
-    .setAuthor({ name: username, url: `${config.webUrl}/u/${encodeURIComponent(username)}` })
-    .setTitle(`${username}'s profile`)
-    .addFields({
-      name: "Scrobbles",
-      value: String(playcount ?? "0"),
-      inline: true,
+    .setAuthor({
+      name: `Top tracks for ${username}`,
+      iconURL: avatarUrl || undefined,
+      url: profileUrl(username),
     })
-    .setFooter({ text: "Scrobbl" })
-    .setTimestamp();
-
-  if (avatar) embed.setThumbnail(avatar);
-
-  if (track) {
-    embed.addFields({
-      name: track.isNowPlaying ? "Now playing" : "Last played",
-      value: `**${track.title}** — ${track.artist}`,
-    });
-    if (track.image) embed.setImage(track.image);
-  }
+    .setTitle(periodLabel)
+    .setDescription(lines.length ? lines.join("\n") : "_No scrobbles in this period yet._")
+    .setFooter({ text: "Scrobbl" });
 
   return embed;
 }
 
-export function errorEmbed(message) {
-  return new EmbedBuilder()
-    .setColor(0xef4444)
-    .setTitle("Something went wrong")
-    .setDescription(message)
+export function profileEmbed(userInfo, trackState) {
+  const name = userInfo?.user?.name || "unknown";
+  const playcount = Number(userInfo?.user?.playcount || 0);
+  const images = userInfo?.user?.image;
+  let avatarUrl = null;
+  if (Array.isArray(images)) {
+    const order = ["extralarge", "large", "medium", "small"];
+    for (const size of order) {
+      const hit = images.find((i) => i.size === size && i["#text"]);
+      if (hit?.["#text"]) {
+        avatarUrl = hit["#text"];
+        break;
+      }
+    }
+  }
+
+  let description = "No recent listens.";
+  let art = null;
+  if (trackState?.nowPlaying) {
+    description = `**Now playing:** ${trackState.nowPlaying.title} — ${trackState.nowPlaying.artist}`;
+    art = trackState.nowPlaying.image;
+  } else if (trackState?.last) {
+    description = `**Last played:** ${trackState.last.title} — ${trackState.last.artist}`;
+    art = trackState.last.image;
+  }
+
+  const embed = new EmbedBuilder()
+    .setColor(BRAND_COLOR)
+    .setAuthor({
+      name,
+      iconURL: avatarUrl || undefined,
+      url: profileUrl(name),
+    })
+    .setTitle(`${name} on Scrobbl`)
+    .setURL(profileUrl(name))
+    .setDescription(description)
+    .addFields({
+      name: "Total scrobbles",
+      value: playcount.toLocaleString(),
+      inline: true,
+    })
     .setFooter({ text: "Scrobbl" });
+
+  if (avatarUrl) embed.setThumbnail(avatarUrl);
+  if (art) embed.setImage(art);
+
+  return embed;
+}
+
+export function avatarFromUserInfo(userInfo) {
+  const images = userInfo?.user?.image;
+  if (!Array.isArray(images)) return null;
+  const order = ["extralarge", "large", "medium", "small"];
+  for (const size of order) {
+    const hit = images.find((i) => i.size === size && i["#text"]);
+    if (hit?.["#text"]) return hit["#text"];
+  }
+  return null;
 }
